@@ -35,9 +35,14 @@
     color: var(--text);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-text-size-adjust: 100%;
+    font-size: 19px; /* big, effortless phone reading by default */
     max-width: 100%;
     overflow-x: clip;
   }
+  html[data-size="sm"] { font-size: 16px; }
+  html[data-size="md"] { font-size: 19px; }
+  html[data-size="lg"] { font-size: 22px; }
+  html[data-size="xl"] { font-size: 25px; }
   body {
     margin: 0;
     min-height: 100dvh;
@@ -45,12 +50,12 @@
     overflow-x: clip;
     background: linear-gradient(180deg, #111632 0%, #090c1a 32%, #070913 100%);
     color: var(--text);
-    padding-top: calc(56px + var(--safe-top));
-    padding-bottom: calc(82px + var(--safe-bottom));
-    line-height: 1.5;
+    padding-top: calc(62px + var(--safe-top));
+    padding-bottom: calc(84px + var(--safe-bottom));
+    line-height: 1.48;
   }
 
-  /* Slim single-row mobile top bar (56px max) */
+  /* Slim single-row mobile top bar (62px fixed pixel sizing so top bar never bloats at XL text) */
   .topbar {
     position: fixed;
     top: 0;
@@ -58,29 +63,30 @@
     right: 0;
     z-index: 40;
     padding-top: var(--safe-top);
-    height: calc(56px + var(--safe-top));
+    height: calc(62px + var(--safe-top));
     background: rgba(10, 13, 28, 0.96);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding-left: 12px;
-    padding-right: 12px;
+    gap: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
   }
   .sky-trigger {
     flex: 1 1 auto;
     min-width: 0;
+    height: 44px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 7px 11px;
+    padding: 0 10px;
     color: var(--text);
-    font-size: 0.98rem;
+    font-size: 16px;
     font-weight: 700;
     cursor: pointer;
     text-align: left;
@@ -93,32 +99,32 @@
     flex: 1;
   }
   .sky-trigger .sky-idx {
-    font-size: 0.76rem;
+    font-size: 13px;
     color: var(--muted);
     font-weight: 600;
     flex-shrink: 0;
   }
   .sky-trigger .chev {
     color: var(--gold);
-    font-size: 0.85rem;
+    font-size: 14px;
     flex-shrink: 0;
   }
 
   .top-icon-btn {
     flex: 0 0 auto;
-    height: 40px;
-    min-width: 40px;
-    padding: 0 10px;
+    height: 44px;
+    min-width: 42px;
+    padding: 0 9px;
     border-radius: 11px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
-    font-size: 0.92rem;
+    font-size: 15px;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
     cursor: pointer;
   }
   .top-icon-btn.active {
@@ -137,7 +143,7 @@
   /* Collapsible search & filter drawer (hidden by default to save screen space!) */
   .filter-drawer {
     position: fixed;
-    top: calc(56px + var(--safe-top));
+    top: calc(62px + var(--safe-top));
     left: 0;
     right: 0;
     z-index: 38;
@@ -251,18 +257,19 @@
     margin-bottom: 12px;
   }
   .seg-tab {
-    padding: 10px 8px;
+    padding: 11px 6px;
     border-radius: 9px;
     border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
+    white-space: nowrap;
     transition: all 0.15s;
   }
   .seg-tab.active {
@@ -342,12 +349,12 @@
     position: relative;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-left: 4px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 14px 12px;
+    border-left: 5px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 15px 14px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     cursor: pointer;
     user-select: none;
     transition: background 0.14s, border-color 0.14s, transform 0.08s;
@@ -383,10 +390,10 @@
     min-width: 0;
   }
   .card-title {
-    font-size: 1.05rem;
-    font-weight: 750;
-    color: var(--text);
-    line-height: 1.28;
+    font-size: 1.16rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.25;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -397,27 +404,27 @@
     color: #f4b2b2;
   }
   .num-tag {
-    font-size: 0.8rem;
-    font-weight: 700;
+    font-size: 0.9rem;
+    font-weight: 800;
     color: var(--gold);
-    opacity: 0.8;
+    opacity: 0.9;
   }
   .meta-line {
-    margin-top: 3px;
-    font-size: 0.8rem;
-    color: var(--muted);
+    margin-top: 4px;
+    font-size: 0.82rem;
+    color: #b7c3eb;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
   }
   .k-pill {
-    font-size: 0.69rem;
+    font-size: 0.72rem;
     font-weight: 800;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
-    padding: 2px 6px;
-    border-radius: 5px;
+    padding: 2px 7px;
+    border-radius: 6px;
   }
   .k-keystone { background: rgba(246, 201, 99, 0.22); color: #ffd97d; border: 1px solid rgba(246, 201, 99, 0.45); }
   .k-capstone { background: rgba(208, 158, 255, 0.2); color: var(--purple); border: 1px solid rgba(208, 158, 255, 0.4); }
@@ -425,16 +432,16 @@
 
   /* Big crisp thumb-friendly check badge on top-right */
   .check-circle {
-    flex: 0 0 32px;
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    border: 2px solid #556293;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 2.5px solid #6978b2;
     background: #0a0e1f;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.05rem;
+    font-size: 22px;
     font-weight: 900;
     color: transparent;
     transition: all 0.14s;
@@ -455,11 +462,11 @@
     color: var(--red);
   }
 
-  /* Full-width easy-to-read body text (no wasted left indent!) */
+  /* Full-width easy-to-read body text (high contrast, big default size!) */
   .card-body {
-    font-size: 0.96rem;
-    color: var(--text-body);
-    line-height: 1.48;
+    font-size: 1rem;
+    color: #edf1ff;
+    line-height: 1.5;
     overflow-wrap: anywhere;
   }
   .eff { margin: 2px 0; }
@@ -545,19 +552,19 @@
     align-items: center;
   }
   .nav-arrow {
-    height: 44px;
+    height: 46px;
     border-radius: 11px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
-    font-size: 0.88rem;
+    font-size: 15px;
     font-weight: 700;
     padding: 0 10px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -568,13 +575,13 @@
     text-overflow: ellipsis;
   }
   .bottom-center {
-    height: 44px;
+    height: 46px;
     padding: 0 14px;
     border-radius: 11px;
     border: 1px solid rgba(246, 201, 99, 0.45);
     background: var(--gold-bg);
     color: var(--gold);
-    font-size: 0.84rem;
+    font-size: 14px;
     font-weight: 800;
     cursor: pointer;
     display: flex;
@@ -767,6 +774,7 @@
     <span class="sky-idx" id="top-idx">1/13</span>
     <span class="chev">▾</span>
   </button>
+  <button type="button" class="top-icon-btn" id="btn-text-size" aria-label="Cycle text size" title="Make text bigger or smaller">Aa</button>
   <button type="button" class="top-icon-btn" id="btn-toggle-drawer" aria-label="Search and filters">🔍</button>
   <button type="button" class="top-icon-btn export-btn" id="btn-open-export">📋 <span id="top-total">+0</span></button>
 </header>
@@ -837,6 +845,7 @@ let state = {
   notes: {},
   activeBranch: DATA[0].branch,
   activeTab: "proposed", // "proposed" (20 New) or "existing" (Current stars)
+  textSize: "lg", // "sm" (16px) | "md" (19px) | "lg" (22px, default big!) | "xl" (25px)
 };
 
 try {
@@ -851,8 +860,18 @@ try {
     if (saved.activeTab === "proposed" || saved.activeTab === "existing") {
       state.activeTab = saved.activeTab;
     }
+    if (["sm", "md", "lg", "xl"].includes(saved.textSize)) {
+      state.textSize = saved.textSize;
+    }
   }
 } catch (_) {}
+
+const SIZE_ORDER = ["md", "lg", "xl", "sm"];
+const SIZE_LABELS = { sm: "Compact (16px)", md: "Large (19px)", lg: "XL (22px)", xl: "XXL (25px)" };
+function applyTextSize() {
+  document.documentElement.setAttribute("data-size", state.textSize);
+}
+applyTextSize();
 
 let subFilter = "none"; // "none" | "approved" | "unchecked"
 let searchQuery = "";
@@ -1345,6 +1364,14 @@ document.getElementById("sky-sheet").addEventListener("click", e => {
 
 document.getElementById("btn-prev").addEventListener("click", () => stepSky(-1));
 document.getElementById("btn-next").addEventListener("click", () => stepSky(1));
+
+document.getElementById("btn-text-size").addEventListener("click", () => {
+  const i = SIZE_ORDER.indexOf(state.textSize);
+  state.textSize = SIZE_ORDER[(i + 1) % SIZE_ORDER.length];
+  applyTextSize();
+  saveState();
+  toast(`Text size: ${SIZE_LABELS[state.textSize]}`);
+});
 
 const drawer = document.getElementById("filter-drawer");
 const drawerBtn = document.getElementById("btn-toggle-drawer");
